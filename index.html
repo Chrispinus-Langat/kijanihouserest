@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102B2A">
+  <meta name="description" content="Kijani House is a warm, seasonal restaurant in Nairobi where growers, fire and good company shape the evening.">
+  <meta property="og:title" content="Kijani House — Nairobi Farm-to-Table Dining">
+  <meta property="og:description" content="Seasonal plates, generous hospitality and unhurried evenings in Westlands, Nairobi.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kijanihouse.example/">
+  <meta property="og:image" content="/images/hero.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kijani House — Nairobi Farm-to-Table Dining">
+  <meta name="twitter:description" content="Seasonal plates and unhurried Nairobi evenings.">
+  <link rel="canonical" href="https://kijanihouse.example/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Kijani House — Nairobi Farm-to-Table Dining</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #102B2A;
+      --ink-deep: #0B1F1F;
+      --ink-soft: #173937;
+      --cream: #F5F0E7;
+      --paper: #EDE5D8;
+      --paper-text: #16332E;
+      --paper-muted: #52645B;
+      --paper-line: rgba(16, 43, 42, .2);
+      --paper-surface: #F7F2E9;
+      --muted: #B5C0B7;
+      --muted-dark: #7B8E84;
+      --line: rgba(245, 240, 231, .16);
+      --line-strong: rgba(245, 240, 231, .3);
+      --surface: #153332;
+      --surface-2: #1C403D;
+      --accent: #D08C4A;
+      --accent-dark: #B87336;
+      --success: #A9D7B7;
+      --danger: #F0A79A;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .18);
+      --radius: 14px;
+      --max: 1240px;
+      --gutter: clamp(20px, 5vw, 72px);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --ink: #173F35;
+      --ink-deep: #F5F0E7;
+      --ink-soft: #E7DED0;
+      --cream: #1B2D29;
+      --paper: #FBF8F1;
+      --paper-text: #173F35;
+      --paper-muted: #52645B;
+      --paper-line: rgba(23, 63, 53, .2);
+      --paper-surface: #FFFDF8;
+      --muted: #52645B;
+      --muted-dark: #718179;
+      --line: rgba(23, 63, 53, .15);
+      --line-strong: rgba(23, 63, 53, .28);
+      --surface: #FFFDF8;
+      --surface-2: #F1E9DB;
+      --accent: #A65B26;
+      --accent-dark: #85451B;
+      --success: #216E43;
+      --danger: #A13E32;
+      --shadow: 0 24px 80px rgba(23, 63, 53, .1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 96px; }
+    body {
+      margin: 0;
+      background: var(--ink-deep);
+      color: var(--cream);
+      font-family: Montserrat, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    body, button, input, select, textarea { font-family: Montserrat, Arial, sans-serif; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-size: 1rem; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip-link { position: fixed; left: 16px; top: 12px; z-index: 100; transform: translateY(-160%); background: var(--accent); color: #15120E; padding: 10px 14px; border-radius: 8px; font-weight: 700; }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(100% - (var(--gutter) * 2), var(--max)); margin-inline: auto; }
+    .narrow { max-width: 68ch; }
+    .eyebrow { color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .section { padding: clamp(76px, 10vw, 144px) 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 42px; }
+    .section-heading h2 { max-width: 12ch; margin: 10px 0 0; font-size: clamp(2rem, 5vw, 4.4rem); line-height: 1.04; letter-spacing: -.055em; }
+    .section-heading p { max-width: 40ch; margin: 0; color: var(--muted); }
+    .muted { color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--ink-deep) 92%, transparent); backdrop-filter: blur(16px); }
+    .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: max-content; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--muted-dark); border-radius: 50%; color: var(--accent); }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .brand-copy { display: grid; line-height: 1.05; }
+    .brand-name { font-size: .92rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .brand-sub { margin-top: 4px; color: var(--muted); font-size: .57rem; letter-spacing: .18em; text-transform: uppercase; }
+    .main-nav { display: flex; align-items: center; gap: clamp(12px, 2.5vw, 32px); }
+    .main-nav a { color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .06em; }
+    .main-nav a:hover { color: var(--cream); }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--cream); }
+    .icon-button:hover { border-color: var(--accent); }
+    .icon-button svg { width: 18px; height: 18px; }
+    .menu-toggle { display: none; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 12px 19px; border: 1px solid transparent; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-align: center; transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: #18120C; }
+    .button-primary:hover { background: var(--accent-dark); }
+    .button-ghost { border-color: var(--line-strong); color: var(--cream); background: transparent; }
+    .button-ghost:hover { border-color: var(--cream); }
+    .button-small { min-height: 38px; padding: 9px 14px; font-size: .7rem; }
+    .button-block { width: 100%; }
+
+    .hero { padding: clamp(34px, 6vw, 86px) 0 clamp(76px, 9vw, 128px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: stretch; gap: clamp(14px, 3vw, 42px); }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 4vw, 58px) 0; }
+    .hero h1 { max-width: 8.5ch; margin: 18px 0 20px; font-size: clamp(3rem, 8vw, 7.4rem); line-height: .94; letter-spacing: -.085em; }
+    .hero-lead { max-width: 43ch; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .trust-list { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 32px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .76rem; }
+    .trust-list li { display: flex; align-items: center; gap: 8px; }
+    .trust-list svg { width: 15px; color: var(--success); }
+    .hero-media { position: relative; min-height: clamp(430px, 58vw, 680px); overflow: hidden; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .hero-media .media-caption { position: absolute; right: 18px; bottom: 18px; max-width: 220px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.28); border-radius: 9px; background: rgba(11,31,31,.86); color: #fff; font-size: .7rem; }
+    .open-badge { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(11,31,31,.86); color: #fff; font-size: .7rem; font-weight: 600; }
+    .open-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+    .open-badge.closed .open-dot { background: var(--danger); }
+    .media-fallback { display: none; width: 100%; height: 100%; min-height: 220px; place-items: center; padding: 24px; background: radial-gradient(circle at 20% 20%, var(--surface-2), var(--surface)); color: var(--muted); text-align: center; }
+    .media-fallback.is-visible { display: grid; }
+    img.is-broken { display: none; }
+
+    .strip { border-block: 1px solid var(--line); background: var(--surface); }
+    .strip-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .strip-item { padding: 23px 24px; border-right: 1px solid var(--line); }
+    .strip-item:last-child { border-right: 0; }
+    .strip-item strong { display: block; font-size: .9rem; }
+    .strip-item span { display: block; margin-top: 4px; color: var(--muted); font-size: .72rem; }
+
+    .menu-section, .team-section, .visit-section { background: var(--paper); color: var(--paper-text); }
+    .menu-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 26px; }
+    .menu-top h2 { max-width: 11ch; margin: 10px 0 0; font-size: clamp(2.3rem, 6vw, 5.2rem); line-height: .98; letter-spacing: -.07em; }
+    .menu-top p { max-width: 44ch; color: var(--paper-muted); }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+    .filter-button { flex: 0 0 auto; padding: 10px 14px; border: 1px solid var(--paper-line); border-radius: 999px; background: transparent; color: var(--paper-muted); font-size: .72rem; font-weight: 600; }
+    .filter-button[aria-pressed="true"], .filter-button:hover { border-color: var(--accent); color: var(--paper-text); }
+    .slider-shell { position: relative; }
+    .slider-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1px; padding: 4px 1px 18px; scrollbar-width: thin; }
+    .slider-track::-webkit-scrollbar { height: 7px; }
+    .slider-track::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; }
+    .slider-card { flex: 0 0 calc(100% - 34px); scroll-snap-align: start; }
+    .menu-card { overflow: hidden; border: 1px solid var(--paper-line); border-radius: var(--radius); background: var(--paper-surface); }
+    .photo-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-2); }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); transition: transform .45s ease; }
+    .menu-card:hover .photo-frame img, .gallery-card:hover img { transform: scale(1.035); }
+    .photo-frame .media-fallback { position: absolute; inset: 0; }
+    .menu-card-body { padding: 20px; }
+    .card-kicker { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--paper-muted); font-size: .67rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .menu-card h3 { margin: 12px 0 8px; font-size: 1.18rem; line-height: 1.2; }
+    .menu-card p { min-height: 53px; margin: 0 0 20px; color: var(--paper-muted); font-size: .84rem; }
+    .menu-card h3, .price { color: var(--paper-text); }
+    .price { font-weight: 700; white-space: nowrap; }
+    .menu-section .button-ghost, .team-section .button-ghost, .visit-section .button-ghost { border-color: var(--paper-line); color: var(--paper-text); }
+    .menu-section .icon-button, .team-section .icon-button, .visit-section .icon-button { border-color: var(--paper-line); color: var(--paper-text); }
+    .slider-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+    .slider-controls .icon-button { border-color: var(--line-strong); }
+    .noscript-menu { margin-top: 24px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+
+    .dark-band { background: var(--ink-deep); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step-card { min-height: 250px; padding: 24px; border-top: 1px solid var(--line-strong); }
+    .step-number { color: var(--accent); font-size: .74rem; font-weight: 700; letter-spacing: .15em; }
+    .step-card h3 { margin: 54px 0 10px; font-size: 1.1rem; }
+    .step-card p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .step-card svg { width: 24px; height: 24px; margin-top: 22px; color: var(--muted); }
+
+    .proof-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(24px, 6vw, 88px); align-items: start; }
+    .rating-box { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .rating-number { font-size: clamp(3rem, 7vw, 5.8rem); font-weight: 700; line-height: .9; letter-spacing: -.08em; }
+    .rating-stars { margin: 14px 0 8px; color: var(--accent); letter-spacing: .1em; }
+    .rating-box p { margin: 0; color: var(--muted); font-size: .8rem; }
+    .review-card { min-height: 230px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .review-card blockquote { margin: 30px 0; font-size: 1rem; line-height: 1.5; }
+    .review-card footer { color: var(--muted); font-size: .72rem; }
+    .placeholder-label { display: inline-flex; padding: 6px 8px; border: 1px dashed var(--line-strong); border-radius: 5px; color: var(--muted); font-size: .6rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .story { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 0; margin-top: 56px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+    .story-copy { padding: clamp(26px, 5vw, 58px); }
+    .story-copy h3 { max-width: 10ch; margin: 12px 0 18px; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -.06em; }
+    .story-copy p { color: var(--muted); }
+    .story-image { min-height: 390px; }
+    .story-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+    .team-section .section-heading p, .team-section .eyebrow { color: var(--paper-muted); }
+    .team-card { overflow: hidden; border: 1px solid var(--paper-line); border-radius: var(--radius); background: var(--paper-surface); }
+    .team-card .photo-frame { aspect-ratio: 3 / 4; }
+    .team-card-body { padding: 19px; }
+    .team-card h3 { margin: 6px 0 4px; color: var(--paper-text); font-size: 1.05rem; }
+    .team-card p { margin: 0; color: var(--paper-muted); font-size: .8rem; }
+    .credential { display: inline-flex; margin-top: 15px; padding: 5px 7px; border: 1px solid var(--paper-line); border-radius: 4px; color: var(--paper-muted); font-size: .62rem; font-weight: 600; }
+
+    .pricing-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .price-table, .payment-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .price-table { overflow: hidden; }
+    .price-row { display: grid; grid-template-columns: 1fr auto; gap: 20px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+    .price-row:last-child { border-bottom: 0; }
+    .price-row strong { display: block; font-size: .9rem; }
+    .price-row span { display: block; margin-top: 3px; color: var(--muted); font-size: .75rem; }
+    .payment-card { padding: 28px; }
+    .payment-card h3 { margin: 0 0 14px; }
+    .payment-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .payment-list li { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .8rem; }
+    .payment-list svg { width: 17px; color: var(--success); }
+    .payment-note { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .72rem; }
+
+    .gallery-grid { display: grid; grid-template-columns: 1.3fr .7fr .7fr; gap: 14px; }
+    .gallery-card { position: relative; overflow: hidden; min-height: 220px; border-radius: var(--radius); background: var(--surface); cursor: zoom-in; }
+    .gallery-card:first-child { grid-row: span 2; min-height: 460px; }
+    .gallery-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; object-position: var(--focus, 50% 50%); transition: transform .45s ease; }
+    .gallery-card figcaption { position: absolute; right: 12px; bottom: 12px; left: 12px; padding: 8px 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; background: rgba(11,31,31,.78); color: #fff; font-size: .68rem; }
+    .video-tour { margin-top: 44px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+    .video-wrap { position: relative; background: var(--surface-2); }
+    .video-wrap video { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+    .video-note { padding: 12px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .73rem; }
+
+    .faq-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(30px, 7vw, 100px); }
+    .faq-intro h2 { max-width: 8ch; margin: 10px 0 18px; font-size: clamp(2.4rem, 5vw, 4.8rem); line-height: .96; letter-spacing: -.07em; }
+    .faq-intro p { max-width: 32ch; color: var(--muted); }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; padding: 21px 0; border: 0; background: transparent; color: var(--cream); font-size: .88rem; font-weight: 600; text-align: left; }
+    .faq-question svg { flex: 0 0 auto; width: 18px; transition: transform .2s ease; }
+    .faq-question[aria-expanded="true"] svg { transform: rotate(45deg); }
+    .faq-answer { max-width: 62ch; padding: 0 32px 22px 0; color: var(--muted); font-size: .8rem; }
+
+    .booking-section { background: var(--surface); }
+    .booking-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(28px, 7vw, 100px); align-items: start; }
+    .booking-intro h2 { max-width: 9ch; margin: 12px 0 20px; font-size: clamp(2.5rem, 5vw, 5rem); line-height: .95; letter-spacing: -.075em; }
+    .booking-intro p { max-width: 34ch; color: var(--muted); }
+    .booking-form { padding: clamp(22px, 4vw, 42px); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--ink-deep); }
+    .progress { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; }
+    .progress-step { display: flex; align-items: center; gap: 8px; color: var(--muted-dark); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .progress-step.active { color: var(--cream); }
+    .progress-number { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid var(--line-strong); border-radius: 50%; }
+    .progress-step.active .progress-number { border-color: var(--accent); background: var(--accent); color: #18120C; }
+    .progress-line { flex: 1; height: 1px; background: var(--line); }
+    .form-step[hidden] { display: none; }
+    .form-step h3 { margin: 0 0 22px; font-size: 1.25rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--muted); font-size: .7rem; font-weight: 600; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--cream); }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted-dark); }
+    .field-help { color: var(--muted-dark); font-size: .68rem; }
+    .field-error { min-height: 1.1em; color: var(--danger); font-size: .68rem; }
+    .form-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+    .form-actions .button:only-child { margin-left: auto; }
+    .consent { display: flex; align-items: flex-start; gap: 9px; margin-top: 18px; color: var(--muted); font-size: .7rem; }
+    .consent input { margin-top: 4px; accent-color: var(--accent); }
+    .review-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .review-list li { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 11px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    .review-list strong { color: var(--cream); text-align: right; }
+    .confirmation { display: grid; gap: 18px; text-align: center; }
+    .confirmation-mark { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto; border: 1px solid var(--success); border-radius: 50%; color: var(--success); }
+    .confirmation h3 { margin: 0; font-size: 1.6rem; }
+    .confirmation p { margin: 0; color: var(--muted); font-size: .83rem; }
+    .confirmation-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .status-message { min-height: 1.4em; margin-top: 15px; color: var(--muted); font-size: .72rem; }
+
+    .visit-grid { display: grid; grid-template-columns: .8fr .8fr 1.4fr; gap: 16px; }
+    .visit-section .section-heading p, .visit-section .eyebrow { color: var(--paper-muted); }
+    .visit-card { min-height: 260px; padding: 24px; border: 1px solid var(--paper-line); border-radius: var(--radius); background: var(--paper-surface); }
+    .visit-card h3 { margin: 10px 0 17px; color: var(--paper-text); font-size: 1.05rem; }
+    .visit-card p { margin: 0 0 8px; color: var(--paper-muted); font-size: .78rem; }
+    .contact-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--paper-text); font-size: .78rem; font-weight: 600; }
+    .contact-link svg { width: 15px; color: var(--success); }
+    .hours-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .hours-list li { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--paper-line); color: var(--paper-muted); font-size: .7rem; }
+    .hours-list li.today { color: var(--paper-text); font-weight: 700; }
+    .hours-list li.today::before { content: ""; width: 6px; height: 6px; margin: 7px 2px 0 0; flex: 0 0 auto; border-radius: 50%; background: var(--accent); }
+    .map-card { position: relative; overflow: hidden; padding: 0; background: #1A3834; }
+    .map-art { position: absolute; inset: 0; opacity: .75; background: linear-gradient(120deg, transparent 25%, rgba(169,215,183,.16) 26% 27%, transparent 28% 52%, rgba(208,140,74,.22) 53% 54%, transparent 55%), repeating-linear-gradient(12deg, transparent 0 38px, rgba(245,240,231,.1) 39px 40px); }
+    .map-copy { position: absolute; left: 24px; bottom: 24px; right: 24px; }
+    .map-copy h3 { margin-bottom: 6px; }
+    .map-copy p { color: #DCE5DC; }
+
+    .site-footer { padding: 42px 0 28px; border-top: 1px solid var(--line); background: var(--ink-deep); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; padding-bottom: 42px; }
+    .footer-grid h3 { margin: 0 0 14px; font-size: .76rem; letter-spacing: .11em; text-transform: uppercase; }
+    .footer-grid p, .footer-grid a { color: var(--muted); font-size: .76rem; }
+    .footer-links { display: grid; gap: 7px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 18px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted-dark); font-size: .68rem; }
+    .back-top { color: var(--cream); }
+
+    .lightbox[hidden] { display: none; }
+    .lightbox { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(7, 19, 19, .92); }
+    .lightbox-inner { position: relative; width: min(100%, 1000px); height: min(86vh, 760px); display: grid; place-items: center; overflow: hidden; }
+    .lightbox-image { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; touch-action: none; user-select: none; cursor: grab; }
+    .lightbox-image.is-dragging { cursor: grabbing; }
+    .lightbox-controls { position: absolute; right: 0; top: 0; display: flex; gap: 8px; }
+    .lightbox-caption { position: absolute; right: 0; bottom: 0; left: 0; padding: 12px; color: #fff; font-size: .74rem; text-align: center; }
+    .close-lightbox { color: #fff; border-color: rgba(255,255,255,.35); }
+
+    @media (min-width: 700px) {
+      .slider-card { flex-basis: calc(50% - 8px); }
+    }
+    @media (min-width: 1040px) {
+      .slider-card { flex-basis: calc(33.333% - 11px); }
+    }
+    @media (max-width: 860px) {
+      .main-nav { position: absolute; top: calc(100% + 1px); right: var(--gutter); left: var(--gutter); display: none; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--ink-deep); box-shadow: var(--shadow); }
+      .main-nav.is-open { display: grid; gap: 3px; }
+      .main-nav a { padding: 11px 4px; }
+      .menu-toggle { display: inline-grid; }
+      .header-actions > .button { display: none; }
+      .hero-grid, .proof-grid, .story, .pricing-grid, .faq-grid, .booking-layout { grid-template-columns: 1fr; }
+      .hero-copy { order: 2; padding-bottom: 0; }
+      .hero-media { min-height: 56vw; max-height: 580px; order: 1; }
+      .proof-grid { gap: 24px; }
+      .story-image { min-height: 320px; }
+      .booking-intro h2 { max-width: 12ch; }
+      .visit-grid { grid-template-columns: repeat(2, 1fr); }
+      .map-card { grid-column: 1 / -1; min-height: 240px; }
+    }
+    @media (max-width: 560px) {
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 18px; }
+      .hero h1 { max-width: 10ch; }
+      .hero-media { min-height: 112vw; }
+      .strip-inner { grid-template-columns: 1fr; }
+      .strip-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .strip-item:last-child { border-bottom: 0; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-card { min-height: 220px; padding: 18px; }
+      .step-card h3 { margin-top: 32px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-card:first-child { grid-column: 1 / -1; grid-row: auto; min-height: 300px; }
+      .gallery-card, .gallery-card img { min-height: 180px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .progress-step { font-size: 0; }
+      .progress-step.active { font-size: .63rem; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .map-card { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+      .footer-bottom { display: block; }
+      .footer-bottom .back-top { display: inline-block; margin-top: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+  <script type="application/ld+json" id="schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Kijani House",
+    "description": "A warm Nairobi restaurant serving seasonal farm-to-table plates and relaxed evening meals.",
+    "url": "https://kijanihouse.example/",
+    "telephone": "+254 711 204 880",
+    "email": "hello@kijanihouse.example",
+    "priceRange": "KES 1,800–4,500",
+    "servesCuisine": ["Kenyan", "East African", "Contemporary"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "14 Riverside Grove, off Riverside Drive",
+      "addressLocality": "Nairobi",
+      "addressCountry": "KE"
+    },
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"22:30"}
+    ],
+    "paymentAccepted": "M-Pesa, Visa, Mastercard, Cash"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Kijani House home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V8M12 13c-4.5 0-6.5-2.4-6.8-5.4 3.2-.3 6.3 1.2 6.8 5.4Zm0-2.3c.2-3.7 2.5-6.2 6.1-6.7.5 3.4-1.6 6.1-6.1 6.7Z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><span class="brand-name">Kijani House</span><span class="brand-sub">Nairobi · Est. 2018</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#gallery">Atmosphere</a><a href="#visit">Visit</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg></button>
+        <a class="button button-primary" href="#booking">Reserve a table</a>
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Seasonal dining · Westlands, Nairobi</span>
+          <h1 id="hero-title">A good evening starts at the table.</h1>
+          <p class="hero-lead">Kijani House is a warm, seasonal restaurant where growers, fire and good company shape the menu. Come for a plate that changes with the week. Stay for the feeling.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#booking">Reserve a table <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="tel:+254711204880">Call the house</a></div>
+          <ul class="trust-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Seasonal produce</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vegetarian-friendly</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Easy parking</li></ul>
+        </div>
+        <div class="hero-media" data-media="hero">
+          <img src="/images/hero.jpeg" alt="Warm evening exterior of Kijani House surrounded by greenery" width="1200" height="1500" fetchpriority="high">
+          <div class="media-fallback">Hero photo coming soon.<br>Replace <strong>images/hero.jpeg</strong>.</div>
+          <div class="open-badge" id="open-badge"><span class="open-dot"></span><span id="open-status">Checking Nairobi time…</span></div>
+          <div class="media-caption">Dinner shaped by what the growers brought in this morning.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="Kijani House highlights"><div class="container strip-inner"><div class="strip-item"><strong>12:00 — 22:30</strong><span>Tuesday to Sunday</span></div><div class="strip-item"><strong>14 Riverside Grove</strong><span>Off Riverside Drive · Westlands</span></div><div class="strip-item"><strong>M-Pesa · cards · cash</strong><span>Simple payment at the table</span></div></div></section>
+
+    <section class="section menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="menu-top"><div><span class="eyebrow">The house menu</span><h2 id="menu-title">Plates with a sense of place.</h2></div><p>Our sample menu follows the seasons. Every dish is made for the middle of the table, with enough room left for a second glass and something sweet.</p></div>
+        <div class="filter-row" id="menu-filters" aria-label="Filter menu categories"></div>
+        <div class="slider-shell"><div class="slider-track" id="menu-track" data-slider="menu" tabindex="0" aria-label="Menu items"></div><div class="slider-controls"><button class="icon-button" type="button" data-slider-prev="menu" aria-label="Previous menu items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon-button" type="button" data-slider-next="menu" aria-label="Next menu items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+        <noscript><div class="noscript-menu">Sample menu: charcoal chicken from KES 2,400 · green garden plate from KES 1,800 · cardamom coconut panna cotta from KES 850.</div></noscript>
+      </div>
+    </section>
+
+    <section class="section dark-band" aria-labelledby="experience-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">How it works</span><h2 id="experience-title">Come as you are. We’ll take it from there.</h2></div><p>Four easy steps from “where should we eat?” to the last spoonful.</p></div><div class="steps-grid"><article class="step-card"><span class="step-number">01 / Discover</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg><h3>Pick your evening</h3><p>Browse the menu, choose a date and let us know what you’re celebrating.</p></article><article class="step-card"><span class="step-number">02 / Reserve</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16" stroke-linecap="round"/></svg><h3>Save your table</h3><p>Send a quick reservation request. We’ll confirm the details by WhatsApp.</p></article><article class="step-card"><span class="step-number">03 / Arrive</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 20h14M7 20V9m10 11V9M4 9h16L12 4 4 9Z" stroke-linejoin="round"/></svg><h3>Find the green door</h3><p>We’re just off Riverside Drive, with parking close by and a host at the door.</p></article><article class="step-card"><span class="step-number">04 / Settle in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4v16M5 4h11l-2.5 4L16 12H5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Take your time</h3><p>Order what sounds good. Our team will guide the rest without rushing the evening.</p></article></div></div></section>
+
+    <section class="section" aria-labelledby="proof-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">A table worth returning to</span><h2 id="proof-title">Proof is in the little things.</h2></div><p>These review cards are placeholders for verified guest feedback. Replace them with real words before launch.</p></div><div class="proof-grid"><div class="rating-box"><div class="rating-number">4.8</div><div class="rating-stars" aria-label="Placeholder rating: 4.8 out of 5">★★★★★</div><p>Sample rating summary · replace with your verified review source and count.</p></div><div class="slider-shell"><div class="slider-track" data-slider="reviews" tabindex="0" aria-label="Guest review placeholders"><article class="slider-card review-card"><span class="placeholder-label">Placeholder review</span><blockquote>“The kind of place where the room gets quieter because everyone is enjoying the food.”</blockquote><footer>— Amina, sample guest</footer></article><article class="slider-card review-card"><span class="placeholder-label">Placeholder review</span><blockquote>“The garden plate was bright, generous and completely satisfying. We stayed for dessert.”</blockquote><footer>— David, sample guest</footer></article><article class="slider-card review-card"><span class="placeholder-label">Placeholder review</span><blockquote>“Easy to reach, thoughtful service and a menu that made us curious.”</blockquote><footer>— Wanjiku, sample guest</footer></article></div><div class="slider-controls"><button class="icon-button" type="button" data-slider-prev="reviews" aria-label="Previous reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon-button" type="button" data-slider-next="reviews" aria-label="Next reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div><div class="story" id="story"><div class="story-copy"><span class="eyebrow">The farm-to-table note</span><h3>Good food has a shorter story.</h3><p>We work with small growers around Nairobi and nearby counties, buying what looks good and cooking it with care. The result is a menu that moves with the weather rather than pretending every week is the same.</p><p class="muted">Replace this demo story with your actual sourcing partners, approach and proof.</p><a class="button button-ghost button-small" href="#booking">Ask about tonight’s menu</a></div><div class="story-image" data-media="story"><img src="/images/before-after.jpeg" alt="Kijani House team gathered before service" loading="lazy" width="900" height="700"><div class="media-fallback">A real team photo is included in this demo.</div></div></div></div></section>
+
+    <section class="section team-section" id="team" aria-labelledby="team-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">The people behind the plates</span><h2 id="team-title">Small team. Full attention.</h2></div><p>Meet the demo team below. Replace names, portraits and credentials with the real people before publishing.</p></div><div class="slider-shell"><div class="slider-track" id="team-track" data-slider="team" tabindex="0" aria-label="Kijani House team"><article class="slider-card team-card"><div class="photo-frame" data-media="team"><img src="/images/team-1.jpeg" alt="Portrait of Amara Njoroge, chef and menu lead" loading="lazy" width="700" height="900"><div class="media-fallback">Portrait coming soon.<br>Replace <strong>images/team-1.jpeg</strong>.</div></div><div class="team-card-body"><span class="eyebrow">Kitchen · Demo profile</span><h3>Amara Njoroge</h3><p>Chef and menu lead. Amara keeps the food bright, generous and close to the growers.</p><span class="credential">Replace: credentials / licence</span></div></article><article class="slider-card team-card"><div class="photo-frame" data-media="team"><img src="/images/team-2.jpeg" alt="Portrait of Brian Otieno, hospitality manager" loading="lazy" width="700" height="900"><div class="media-fallback">Portrait coming soon.<br>Replace <strong>images/team-2.jpeg</strong>.</div></div><div class="team-card-body"><span class="eyebrow">Front of house · Demo profile</span><h3>Brian Otieno</h3><p>Hospitality manager. Brian makes arrivals easy and knows when to offer a little more space.</p><span class="credential">Replace: credentials / licence</span></div></article><article class="slider-card team-card"><div class="photo-frame"><img src="/images/team-3.jpeg" alt="Kijani House service team gathered before dinner service" loading="lazy" width="700" height="900"><div class="media-fallback">Portrait coming soon.<br>Replace <strong>images/team-3.jpeg</strong>.</div></div><div class="team-card-body"><span class="eyebrow">House team · Demo profile</span><h3>The house team</h3><p>Our wider front-of-house and kitchen team keeps the room moving with warmth and care.</p><span class="credential">Replace: team details</span></div></article></div><div class="slider-controls"><button class="icon-button" type="button" data-slider-prev="team" aria-label="Previous team members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon-button" type="button" data-slider-next="team" aria-label="Next team members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div></section>
+
+    <section class="section" aria-labelledby="prices-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">Prices and payment</span><h2 id="prices-title">Come hungry. Leave looked after.</h2></div><p>Sample pricing is shown in Kenyan shillings. Use the config object in the script to replace each amount.</p></div><div class="pricing-grid"><div class="price-table"><div class="price-row"><div><strong>Small plates</strong><span>For starting the conversation</span></div><strong class="price">From KES 850</strong></div><div class="price-row"><div><strong>Garden and grain plates</strong><span>Vegetarian-friendly seasonal plates</span></div><strong class="price">From KES 1,800</strong></div><div class="price-row"><div><strong>Fire and slow-cooked plates</strong><span>For a longer, slower evening</span></div><strong class="price">From KES 2,400</strong></div><div class="price-row"><div><strong>Something sweet</strong><span>Finish with the week’s dessert</span></div><strong class="price">From KES 850</strong></div></div><div class="payment-card"><span class="eyebrow">At the table</span><h3>Keep payment simple.</h3><ul class="payment-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>M-Pesa till at the host stand</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Visa and Mastercard</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cash in Kenyan shillings</li></ul><p class="payment-note">Sample note: a 10% service charge may apply to groups of six or more. Replace with your actual policy.</p></div></div></div></section>
+
+    <section class="section dark-band" id="gallery" aria-labelledby="gallery-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">Inside the house</span><h2 id="gallery-title">A little mood before you arrive.</h2></div><p>Tap a photo to look closer. Every image has a specific caption and its own replaceable file slot.</p></div><div class="gallery-grid" id="gallery-grid"></div><div class="video-tour"><div class="video-wrap"><video controls muted playsinline preload="none" poster="/images/tour-poster.jpeg" aria-label="Short video tour of Kijani House"><source src="/videos/tour.mp4" type="video/mp4">Your browser does not support the video element.</video></div><div class="video-note">A short, silent atmosphere tour is included. Replace <strong>videos/tour.mp4</strong> and <strong>images/tour-poster.jpeg</strong> with your own footage when ready.</div></div></div></section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title"><div class="container faq-grid"><div class="faq-intro"><span class="eyebrow">Before you come</span><h2 id="faq-title">A few useful answers.</h2><p>Still unsure? Send us a WhatsApp message and we’ll help you plan the evening.</p><a class="contact-link" href="https://wa.me/254711204880?text=Hi%20Kijani%20House%2C%20I%27d%20like%20to%20ask%20about%20a%20table." target="_blank" rel="noopener">Message on WhatsApp <span aria-hidden="true">↗</span></a></div><div class="faq-list"><div class="faq-item"><button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-a1">Do I need a reservation?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button><div class="faq-answer" id="faq-a1">Reservations are recommended for dinner and for groups. Walk-ins are welcome when we have space. The form below sends a request; the team confirms by WhatsApp.</div></div><div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2">What should I know about the prices?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button><div class="faq-answer" id="faq-a2" hidden>Sample menu prices are shown in Kenyan shillings and may move with the season. Ask the team about the current menu and any daily specials before you arrive.</div></div><div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3">Can you handle dietary requests?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button><div class="faq-answer" id="faq-a3" hidden>Yes, please add the details in your reservation notes. We can guide you through vegetarian options and common allergens, but we cannot promise a completely allergen-free kitchen.</div></div><div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4">What if I need to cancel or change the table?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button><div class="faq-answer" id="faq-a4" hidden>Message us as soon as you can on WhatsApp. Replace this demo policy with the exact cancellation window and group policy that applies to your business.</div></div><div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a5">Is there parking and what about urgent requests?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button><div class="faq-answer" id="faq-a5" hidden>There is shared parking near the entrance. For urgent same-day requests, call the house directly rather than relying on the form.</div></div></div></div></section>
+
+    <section class="section booking-section" id="booking" aria-labelledby="booking-title"><div class="container booking-layout"><div class="booking-intro"><span class="eyebrow">Make it an evening</span><h2 id="booking-title">Save your place at the table.</h2><p>Tell us the basics and we’ll confirm availability by WhatsApp. This demo only offers times inside our configured opening hours.</p><p class="muted">No card details are requested. Your reservation is not final until the house confirms it.</p></div><div class="booking-form" id="booking-form-wrap"><div class="progress" aria-label="Booking progress"><div class="progress-step active" data-progress="1"><span class="progress-number">1</span><span>Table</span></div><span class="progress-line"></span><div class="progress-step" data-progress="2"><span class="progress-number">2</span><span>Details</span></div><span class="progress-line"></span><div class="progress-step" data-progress="3"><span class="progress-number">3</span><span>Review</span></div></div><form id="booking-form" novalidate><div class="form-step" data-step="1"><h3>Choose the shape of the evening.</h3><div class="form-grid"><div class="field"><label for="booking-date">Date</label><input id="booking-date" name="date" type="date" required><span class="field-error" data-error-for="date"></span></div><div class="field"><label for="booking-time">Time</label><select id="booking-time" name="time" required><option value="">Choose a date first</option></select><span class="field-error" data-error-for="time"></span></div><div class="field"><label for="booking-guests">Guests</label><select id="booking-guests" name="guests" required><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option></select><span class="field-error" data-error-for="guests"></span></div><div class="field"><label for="booking-occasion">Occasion</label><select id="booking-occasion" name="occasion"><option>Just dinner</option><option>Birthday</option><option>Anniversary</option><option>Work meal</option><option>First visit</option></select></div></div><p class="field-help" id="date-help">Opening hours: Tuesday to Sunday, 12:00 to 22:30. Nairobi time.</p><div class="form-actions"><button class="button button-primary" type="button" data-next="2">Continue</button></div></div><div class="form-step" data-step="2" hidden><h3>How should we reach you?</h3><div class="form-grid"><div class="field"><label for="booking-name">Your name</label><input id="booking-name" name="name" type="text" autocomplete="name" placeholder="e.g. Amina Wanjiku" required><span class="field-error" data-error-for="name"></span></div><div class="field"><label for="booking-phone">Phone / WhatsApp</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 0711 204 880" required><span class="field-error" data-error-for="phone"></span></div><div class="field full"><label for="booking-email">Email <span class="muted">(optional)</span></label><input id="booking-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="field-error" data-error-for="email"></span></div><div class="field full"><label for="booking-notes">Dietary needs or notes <span class="muted">(optional)</span></label><textarea id="booking-notes" name="notes" placeholder="Tell us anything that will help us prepare."></textarea></div></div><div class="form-actions"><button class="button button-ghost" type="button" data-back="1">Back</button><button class="button button-primary" type="button" data-next="3">Review request</button></div></div><div class="form-step" data-step="3" hidden><h3>Check the details once.</h3><ul class="review-list" id="booking-review"></ul><label class="consent"><input id="booking-consent" name="consent" type="checkbox" required><span>I agree that Kijani House may use these details to respond to this reservation request. <span class="muted">Replace with your final privacy wording.</span></span></label><span class="field-error" data-error-for="consent"></span><div class="form-actions"><button class="button button-ghost" type="button" data-back="2">Back</button><button class="button button-primary" type="submit">Send reservation request</button></div></div></form><div class="status-message" id="booking-status" role="status" aria-live="polite"></div></div></div></section>
+
+    <section class="section visit-section" id="visit" aria-labelledby="visit-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">Find the house</span><h2 id="visit-title">Come by when the city softens.</h2></div><p>We’re easy to reach from Riverside Drive, with parking close to the entrance and a team ready to welcome you.</p></div><div class="visit-grid"><div class="visit-card"><span class="eyebrow">Address</span><h3>14 Riverside Grove</h3><p>Off Riverside Drive<br>Westlands, Nairobi</p><a class="contact-link" href="https://www.google.com/maps/search/?api=1&query=14%20Riverside%20Grove%20Nairobi" target="_blank" rel="noopener">Get directions ↗</a></div><div class="visit-card"><span class="eyebrow">Talk to us</span><h3>Reservations & questions</h3><a class="contact-link" href="tel:+254711204880"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 4.5 9 4l2 5-2 1.5c1 2 2.5 3.5 4.5 4.5L15 13l5 2 .5 2.5c-3.5 2-7.2.4-10.1-2.5S4.5 8 6.5 4.5Z" stroke-linejoin="round"/></svg>+254 711 204 880</a><a class="contact-link" href="mailto:hello@kijanihouse.example">hello@kijanihouse.example</a></div><div class="visit-card"><span class="eyebrow">This week</span><h3 class="sr-only">Opening hours</h3><ul class="hours-list" id="hours-list"></ul></div><div class="visit-card map-card"><div class="map-art" aria-hidden="true"></div><div class="map-copy"><span class="eyebrow">Map placeholder</span><h3>Look for the green door.</h3><p>Replace this styled map panel with your lazy-loaded Google Maps embed or approved map link.</p><a class="button button-ghost button-small" href="https://www.google.com/maps/search/?api=1&query=14%20Riverside%20Grove%20Nairobi" target="_blank" rel="noopener">Open in Maps ↗</a></div></div></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V8M12 13c-4.5 0-6.5-2.4-6.8-5.4 3.2-.3 6.3 1.2 6.8 5.4Zm0-2.3c.2-3.7 2.5-6.2 6.1-6.7.5 3.4-1.6 6.1-6.1 6.7Z" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-copy"><span class="brand-name">Kijani House</span><span class="brand-sub">Nairobi · Est. 2018</span></span></a><p class="narrow">Seasonal plates, generous hospitality and a little more time around the table.</p></div><div><h3>Explore</h3><div class="footer-links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#gallery">Atmosphere</a><a href="#faq">FAQs</a></div></div><div><h3>Contact</h3><div class="footer-links"><a href="tel:+254711204880">+254 711 204 880</a><a href="https://wa.me/254711204880">WhatsApp</a><a href="mailto:hello@kijanihouse.example">Email the house</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> Kijani House. Demo content — replace before launch.</span><a class="back-top" href="#top">Back to top ↑</a></div></div></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden><div class="lightbox-inner"><img class="lightbox-image" id="lightbox-image" alt=""><div class="lightbox-controls"><button class="icon-button" id="zoom-out" type="button" aria-label="Zoom out"><span aria-hidden="true">−</span></button><button class="icon-button" id="zoom-reset" type="button" aria-label="Reset zoom"><span aria-hidden="true">1×</span></button><button class="icon-button" id="zoom-in" type="button" aria-label="Zoom in"><span aria-hidden="true">+</span></button><button class="icon-button close-lightbox" id="close-lightbox" type="button" aria-label="Close photo"><span aria-hidden="true">×</span></button></div><div class="lightbox-caption" id="lightbox-caption"></div></div></div>
+
+  <script>
+    /* Replace business facts, prices, hours, media paths and integration keys here. */
+    const CONFIG = {
+      business: {
+        name: "Kijani House",
+        city: "Nairobi",
+        country: "Kenya",
+        timeZone: "Africa/Nairobi",
+        phone: "+254711204880",
+        whatsapp: "254711204880",
+        email: "hello@kijanihouse.example",
+        address: "14 Riverside Grove, off Riverside Drive, Westlands, Nairobi",
+        founded: "2018",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=14%20Riverside%20Grove%20Nairobi",
+        web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY"
+      },
+      hours: {
+        Monday: null,
+        Tuesday: { open: "12:00", close: "22:30" },
+        Wednesday: { open: "12:00", close: "22:30" },
+        Thursday: { open: "12:00", close: "22:30" },
+        Friday: { open: "12:00", close: "22:30" },
+        Saturday: { open: "12:00", close: "22:30" },
+        Sunday: { open: "12:00", close: "22:30" }
+      },
+      media: {
+        /* All demo media is local now; replace these files with your own when ready. */
+        files: ["hero.jpeg", "hero-2.jpeg", "gallery-1.jpeg", "gallery-2.jpeg", "gallery-3.jpeg", "gallery-4.jpeg", "gallery-5.jpeg", "gallery-6.jpeg", "team-1.jpeg", "team-2.jpeg", "team-3.jpeg", "before-after.jpeg", "tour-poster.jpeg", "logo.jpeg", "tour.mp4"],
+        gallery: [
+          { src: "/images/gallery-1.jpeg", alt: "Charred seasonal vegetables with sweet potato and herbs", caption: "The garden plate", focus: "50% 50%" },
+          { src: "/images/gallery-2.jpeg", alt: "Slow-roasted beef short rib with greens and carrots", caption: "Fire and slow cooking", focus: "50% 50%" },
+          { src: "/images/gallery-3.jpeg", alt: "Cardamom coconut panna cotta with passionfruit", caption: "Something sweet", focus: "50% 50%" },
+          { src: "/images/gallery-4.jpeg", alt: "Hands sorting fresh Kenyan vegetables and herbs", caption: "What the growers brought", focus: "50% 50%" },
+          { src: "/images/gallery-5.jpeg", alt: "An intimate table set for dinner with candlelight", caption: "Stay a little longer", focus: "50% 50%" },
+          { src: "/images/gallery-6.jpeg", alt: "Chef finishing a plate in the open kitchen", caption: "From the pass", focus: "50% 50%" }
+        ]
+      },
+      menu: [
+        { name: "The garden plate", category: "Garden", description: "Charred vegetables, sweet potato, herbs and a bright house sauce.", price: "KES 1,800", image: "/images/gallery-1.jpeg", alt: "Charred seasonal vegetables with sweet potato and herbs" },
+        { name: "Fire-roasted short rib", category: "Fire", description: "Slow-cooked beef, sukuma wiki, roasted carrots and a deep jus.", price: "KES 2,400", image: "/images/gallery-2.jpeg", alt: "Slow-roasted beef short rib with greens and carrots" },
+        { name: "Cardamom coconut panna cotta", category: "Sweet", description: "Coconut cream, passionfruit, toasted coconut and a little crunch.", price: "KES 850", image: "/images/gallery-3.jpeg", alt: "Cardamom coconut panna cotta with passionfruit" },
+        { name: "Smoked pumpkin hummus", category: "Small plates", description: "Roasted pumpkin, tahini, flatbread and pickled garden vegetables.", price: "KES 950", image: "/images/menu-pumpkin.jpeg", alt: "Smoked pumpkin hummus with flatbread" },
+        { name: "Charcoal chicken", category: "Fire", description: "Free-range chicken, fermented chilli, greens and roasted lemon.", price: "KES 2,200", image: "/images/menu-chicken.jpeg", alt: "Charcoal chicken with greens and roasted lemon" },
+        { name: "Mango and lime granita", category: "Sweet", description: "Cold mango, lime leaf and a crisp coconut tuile.", price: "KES 700", image: "/images/menu-granita.jpeg", alt: "Mango and lime granita with coconut tuile" }
+      ]
+    };
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
+    const iconArrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function safeStorage(action, key, value) {
+      try {
+        if (action === "get") return window.localStorage.getItem(key);
+        if (action === "set") window.localStorage.setItem(key, value);
+      } catch (error) { return null; }
+      return null;
+    }
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isLight = theme === "light";
+      const toggle = $("#theme-toggle");
+      if (toggle) toggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+      safeStorage("set", "kijani-theme", theme);
+    }
+
+    function initTheme() {
+      const saved = safeStorage("get", "kijani-theme");
+      const preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      setTheme(saved === "light" || saved === "dark" ? saved : preferred);
+      $("#theme-toggle").addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        if (document.startViewTransition) document.startViewTransition(() => setTheme(next)); else setTheme(next);
+      });
+    }
+
+    function showMediaFallback(img) {
+      img.classList.add("is-broken");
+      const fallback = img.parentElement && img.parentElement.querySelector(".media-fallback");
+      if (fallback) fallback.classList.add("is-visible");
+    }
+
+    function initMediaFallbacks() {
+      $$('img').forEach((img) => {
+        img.addEventListener("error", () => showMediaFallback(img), { once: true });
+      });
+    }
+
+    function getNairobiNow() {
+      const parts = new Intl.DateTimeFormat("en-GB", { timeZone: CONFIG.business.timeZone, weekday: "long", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      return Object.fromEntries(parts.filter((part) => part.type !== "literal").map((part) => [part.type, part.value]));
+    }
+
+    function minutes(time) { const [hour, minute] = time.split(":").map(Number); return hour * 60 + minute; }
+
+    function updateOpenStatus() {
+      const now = getNairobiNow();
+      const today = CONFIG.hours[now.weekday];
+      const current = Number(now.hour) * 60 + Number(now.minute);
+      const open = today && current >= minutes(today.open) && current <= minutes(today.close);
+      const badge = $("#open-badge");
+      const label = $("#open-status");
+      if (!badge || !label) return;
+      badge.classList.toggle("closed", !open);
+      label.textContent = open ? `Open now · closes ${today.close}` : (today ? `Closed · opens ${today.open}` : "Closed today · opens Tuesday");
+    }
+
+    function renderHours() {
+      const list = $("#hours-list");
+      const today = getNairobiNow().weekday;
+      list.innerHTML = Object.entries(CONFIG.hours).map(([day, hours]) => `<li class="${day === today ? "today" : ""}"><span>${day}</span><span>${hours ? `${hours.open} — ${hours.close}` : "Closed"}</span></li>`).join("");
+    }
+
+    function menuCard(item) {
+      return `<article class="slider-card menu-card" data-category="${escapeHtml(item.category)}"><div class="photo-frame"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" loading="lazy" width="900" height="675"><div class="media-fallback">Photo coming soon.<br>Replace the unique menu image in <strong>CONFIG.menu</strong>.</div></div><div class="menu-card-body"><div class="card-kicker"><span>${escapeHtml(item.category)}</span><span class="price">From ${escapeHtml(item.price)}</span></div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p><button class="button button-ghost button-small preselect" type="button" data-item="${escapeHtml(item.name)}">Choose for my table ${iconArrow}</button></div></article>`;
+    }
+
+    function renderMenu(filter = "All") {
+      const track = $("#menu-track");
+      const items = filter === "All" ? CONFIG.menu : CONFIG.menu.filter((item) => item.category === filter);
+      track.innerHTML = items.map(menuCard).join("");
+      initMediaFallbacks();
+      $$(".preselect", track).forEach((button) => button.addEventListener("click", () => {
+        $("#booking-notes").value = `Interested in: ${button.dataset.item}. `;
+        $("#booking").scrollIntoView({ behavior: "smooth" });
+        window.setTimeout(() => $("#booking-notes").focus(), 500);
+      }));
+      initSliders(track.parentElement);
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(CONFIG.menu.map((item) => item.category))];
+      const filters = $("#menu-filters");
+      filters.innerHTML = categories.map((category, index) => `<button class="filter-button" type="button" aria-pressed="${index === 0}" data-filter="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("");
+      $$(".filter-button", filters).forEach((button) => button.addEventListener("click", () => {
+        $$(".filter-button", filters).forEach((item) => item.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        renderMenu(button.dataset.filter);
+      }));
+    }
+
+    function renderGallery() {
+      const grid = $("#gallery-grid");
+      grid.innerHTML = CONFIG.media.gallery.map((image) => `<figure class="gallery-card" data-src="${escapeHtml(image.src)}" data-alt="${escapeHtml(image.alt)}" data-caption="${escapeHtml(image.caption)}"><img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="lazy" width="1000" height="750" style="--focus:${escapeHtml(image.focus)}"><div class="media-fallback">Photo coming soon.<br>Replace the matching gallery file.</div><figcaption>${escapeHtml(image.caption)}</figcaption></figure>`).join("");
+      initMediaFallbacks();
+      $$(".gallery-card", grid).forEach((card) => card.addEventListener("click", () => openLightbox(card.dataset.src, card.dataset.alt, card.dataset.caption)));
+    }
+
+    function initSliders(scope = document) {
+      $$("[data-slider]", scope).forEach((track) => {
+        if (track.dataset.ready === "true") return;
+        track.dataset.ready = "true";
+        const key = track.dataset.slider;
+        const step = () => Math.max(track.clientWidth * (window.innerWidth >= 1040 ? .33 : window.innerWidth >= 700 ? .5 : .86), 220) + 16;
+        const move = (direction) => track.scrollBy({ left: direction * step(), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        const prev = $(`[data-slider-prev="${key}"]`);
+        const next = $(`[data-slider-next="${key}"]`);
+        if (prev) prev.addEventListener("click", () => move(-1));
+        if (next) next.addEventListener("click", () => move(1));
+        track.addEventListener("keydown", (event) => { if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); } if (event.key === "ArrowRight") { event.preventDefault(); move(1); } });
+        let paused = false;
+        let timer;
+        const start = () => { if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer = window.setInterval(() => move(1), 5600); };
+        const stop = () => { window.clearInterval(timer); };
+        track.addEventListener("mouseenter", () => { paused = true; stop(); });
+        track.addEventListener("mouseleave", () => { paused = false; start(); });
+        track.addEventListener("touchstart", () => { paused = true; stop(); }, { passive: true });
+        track.addEventListener("touchend", () => { window.setTimeout(() => { paused = false; start(); }, 3600); }, { passive: true });
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { paused = !entry.isIntersecting; if (paused) stop(); else start(); }), { threshold: .12 });
+        observer.observe(track);
+        start();
+      });
+    }
+
+    function formatDate(value) { if (!value) return "—"; return new Intl.DateTimeFormat("en-GB", { timeZone: CONFIG.business.timeZone, weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${value}T12:00:00`)); }
+
+    function dateDayName(value) { return new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: CONFIG.business.timeZone }).format(new Date(`${value}T12:00:00`)); }
+
+    function populateTimeSlots() {
+      const date = $("#booking-date").value;
+      const select = $("#booking-time");
+      const help = $("#date-help");
+      select.innerHTML = "";
+      if (!date) { select.innerHTML = '<option value="">Choose a date first</option>'; return; }
+      const hours = CONFIG.hours[dateDayName(date)];
+      if (!hours) { select.innerHTML = '<option value="">Closed on this day</option>'; help.textContent = "We are closed on Mondays. Choose Tuesday to Sunday."; return; }
+      help.textContent = `Open ${hours.open} to ${hours.close} · Nairobi time.`;
+      const options = [];
+      for (let time = minutes(hours.open); time < minutes(hours.close); time += 30) {
+        const hour = String(Math.floor(time / 60)).padStart(2, "0");
+        const minute = String(time % 60).padStart(2, "0");
+        options.push(`<option value="${hour}:${minute}">${hour}:${minute}</option>`);
+      }
+      select.innerHTML = '<option value="">Select a time</option>' + options.join("");
+    }
+
+    function clearErrors() { $$(".field-error").forEach((item) => { item.textContent = ""; }); }
+    function errorFor(name, message) { const target = $(`[data-error-for="${name}"]`); if (target) target.textContent = message; }
+
+    function validateStep(step) {
+      clearErrors();
+      let valid = true;
+      const required = step === 1 ? ["date", "time", "guests"] : ["name", "phone"];
+      required.forEach((name) => { const field = $(`[name="${name}"]`); if (!field.value.trim()) { valid = false; errorFor(name, "Please add this detail."); } });
+      if (step === 1 && $("#booking-date").value && !CONFIG.hours[dateDayName($("#booking-date").value)]) { valid = false; errorFor("date", "Choose a day we are open."); }
+      if (step === 2 && $("#booking-phone").value && $("#booking-phone").value.replace(/\D/g, "").length < 9) { valid = false; errorFor("phone", "Please enter a valid phone number."); }
+      if (step === 2 && $("#booking-email").value && !$("#booking-email").validity.valid) { valid = false; errorFor("email", "Check the email address or leave it blank."); }
+      if (step === 3 && !$("#booking-consent").checked) { valid = false; errorFor("consent", "Please agree before sending."); }
+      return valid;
+    }
+
+    function updateBookingStep(step) {
+      $$(".form-step").forEach((item) => { item.hidden = Number(item.dataset.step) !== step; });
+      $$(".progress-step").forEach((item) => item.classList.toggle("active", Number(item.dataset.progress) <= step));
+      if (step === 3) {
+        const data = new FormData($("#booking-form"));
+        $("#booking-review").innerHTML = [["Date", formatDate(data.get("date"))], ["Time", data.get("time")], ["Guests", `${data.get("guests")} guests`], ["Occasion", data.get("occasion")], ["Name", data.get("name")], ["Phone", data.get("phone")], ["Notes", data.get("notes") || "None"]].map(([label, value]) => `<li><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></li>`).join("");
+      }
+    }
+
+    async function submitBooking(event) {
+      event.preventDefault();
+      if (!validateStep(3)) return;
+      const form = $("#booking-form");
+      const data = new FormData(form);
+      data.append("access_key", CONFIG.business.web3formsKey);
+      data.append("subject", `Kijani House reservation request — ${data.get("date")} ${data.get("time")}`);
+      const status = $("#booking-status");
+      status.textContent = "Sending your request…";
+      let sent = false;
+      if (CONFIG.business.web3formsKey && !CONFIG.business.web3formsKey.includes("YOUR_")) {
+        try {
+          const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data, headers: { Accept: "application/json" } });
+          sent = response.ok;
+        } catch (error) { sent = false; }
+      }
+      const message = `Hi Kijani House, I would like to request a table for ${data.get("guests")} on ${formatDate(data.get("date"))} at ${data.get("time")}. Name: ${data.get("name")}. Occasion: ${data.get("occasion")}. Notes: ${data.get("notes") || "None"}.`;
+      const wa = `https://wa.me/${CONFIG.business.whatsapp}?text=${encodeURIComponent(message)}`;
+      $("#booking-form-wrap").innerHTML = `<div class="confirmation"><div class="confirmation-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Request received.</h3><p>${sent ? "We’ll reply shortly with your reservation details." : "This demo is ready. For now, continue in WhatsApp so the house can confirm your table."}</p><div class="confirmation-actions"><a class="button button-primary" href="${wa}" target="_blank" rel="noopener">Continue on WhatsApp ↗</a><a class="button button-ghost" href="tel:${CONFIG.business.phone}">Call the house</a></div><p class="muted">Replace the Web3Forms key at the top of the script before launch.</p></div>`;
+    }
+
+    function initBooking() {
+      const date = $("#booking-date");
+      const now = new Date();
+      const tomorrow = new Date(now.getTime() + 86400000);
+      const localDate = new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.business.timeZone }).format(tomorrow);
+      date.min = new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.business.timeZone }).format(now);
+      date.value = localDate;
+      populateTimeSlots();
+      date.addEventListener("change", populateTimeSlots);
+      $$('[data-next]').forEach((button) => button.addEventListener("click", () => { const current = Number(button.closest(".form-step").dataset.step); if (validateStep(current)) updateBookingStep(Number(button.dataset.next)); }));
+      $$('[data-back]').forEach((button) => button.addEventListener("click", () => updateBookingStep(Number(button.dataset.back))));
+      $("#booking-form").addEventListener("submit", submitBooking);
+    }
+
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    let dragStart = null;
+    function applyZoom() { $("#lightbox-image").style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`; }
+    function resetZoom() { zoom = 1; panX = 0; panY = 0; applyZoom(); }
+    function openLightbox(src, alt, caption) { const box = $("#lightbox"); const image = $("#lightbox-image"); image.src = src; image.alt = alt; $("#lightbox-caption").textContent = caption; box.hidden = false; resetZoom(); $("#close-lightbox").focus(); }
+    function closeLightbox() { $("#lightbox").hidden = true; $("#lightbox-image").src = ""; }
+
+    function initLightbox() {
+      $("#close-lightbox").addEventListener("click", closeLightbox);
+      $("#lightbox").addEventListener("click", (event) => { if (event.target.id === "lightbox") closeLightbox(); });
+      $("#zoom-in").addEventListener("click", () => { zoom = Math.min(4, +(zoom + .5).toFixed(1)); applyZoom(); });
+      $("#zoom-out").addEventListener("click", () => { zoom = Math.max(1, +(zoom - .5).toFixed(1)); if (zoom === 1) { panX = 0; panY = 0; } applyZoom(); });
+      $("#zoom-reset").addEventListener("click", resetZoom);
+      const image = $("#lightbox-image");
+      image.addEventListener("wheel", (event) => { event.preventDefault(); zoom = Math.min(4, Math.max(1, +(zoom + (event.deltaY < 0 ? .25 : -.25)).toFixed(2))); if (zoom === 1) { panX = 0; panY = 0; } applyZoom(); }, { passive: false });
+      image.addEventListener("pointerdown", (event) => { dragStart = { x: event.clientX - panX, y: event.clientY - panY }; image.classList.add("is-dragging"); image.setPointerCapture(event.pointerId); });
+      image.addEventListener("pointermove", (event) => { if (!dragStart || zoom <= 1) return; panX = event.clientX - dragStart.x; panY = event.clientY - dragStart.y; applyZoom(); });
+      ["pointerup", "pointercancel", "pointerleave"].forEach((name) => image.addEventListener(name, () => { dragStart = null; image.classList.remove("is-dragging"); }));
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("#lightbox").hidden) closeLightbox(); });
+    }
+
+    function initFaq() { $$(".faq-question").forEach((button) => button.addEventListener("click", () => { const expanded = button.getAttribute("aria-expanded") === "true"; button.setAttribute("aria-expanded", String(!expanded)); const answer = $("#" + button.getAttribute("aria-controls")); answer.hidden = expanded; })); }
+    function initMobileMenu() { const toggle = $("#menu-toggle"); const nav = $("#main-nav"); toggle.addEventListener("click", () => { const open = toggle.getAttribute("aria-expanded") === "true"; toggle.setAttribute("aria-expanded", String(!open)); toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu"); nav.classList.toggle("is-open", !open); }); $$(".main-nav a").forEach((link) => link.addEventListener("click", () => { toggle.setAttribute("aria-expanded", "false"); nav.classList.remove("is-open"); })); }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      initMediaFallbacks();
+      updateOpenStatus();
+      window.setInterval(updateOpenStatus, 60000);
+      renderHours();
+      renderFilters();
+      renderMenu();
+      renderGallery();
+      initSliders();
+      initBooking();
+      initLightbox();
+      initFaq();
+      initMobileMenu();
+      $("#year").textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
